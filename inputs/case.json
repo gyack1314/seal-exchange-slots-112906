@@ -1,0 +1,95 @@
+{
+  "locks": {
+    "R": {
+      "short": "1",
+      "format": "old"
+    },
+    "S": {
+      "short": "1",
+      "format": "new"
+    },
+    "T": {
+      "short": "2",
+      "format": "old"
+    }
+  },
+  "readers": {
+    "dock": [
+      "old"
+    ],
+    "field": [
+      "old",
+      "new"
+    ]
+  },
+  "boxes": {
+    "A": {
+      "mode": "continuous",
+      "current": "R"
+    },
+    "B": {
+      "mode": "witness",
+      "current": "T"
+    }
+  },
+  "events": [
+    [
+      "reserve",
+      "S",
+      "A"
+    ],
+    [
+      "armed",
+      "S"
+    ],
+    [
+      "latched",
+      "R",
+      1
+    ],
+    [
+      "ask",
+      "B",
+      "S"
+    ],
+    [
+      "mounted",
+      "S",
+      "A",
+      2
+    ],
+    [
+      "latched",
+      "S",
+      2
+    ],
+    [
+      "remove",
+      "R",
+      "A"
+    ],
+    [
+      "handoff",
+      "A",
+      "field"
+    ],
+    [
+      "handoff",
+      "A",
+      "dock"
+    ],
+    [
+      "handoff",
+      "A",
+      "field"
+    ],
+    [
+      "returned",
+      "R"
+    ]
+  ],
+  "slots": {
+    "A": 2,
+    "B": 1
+  }
+}
